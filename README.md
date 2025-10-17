@@ -371,7 +371,7 @@ npm test
 
 ## 📄 Lisans
 
-MIT License - Copyright (c) 2024 devraikou
+MIT License - Copyright (c) 2025 devraikou
 
 ## 🤝 Katkıda Bulunma
 
