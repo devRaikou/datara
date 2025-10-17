@@ -1,0 +1,31 @@
+{
+  "name": "datara",
+  "version": "1.0.0",
+  "description": "Modern, user-friendly JSON database module for Node.js",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "test": "node test/test.js",
+    "example": "node examples/basic-usage.js"
+  },
+  "keywords": [
+    "database",
+    "json",
+    "nosql",
+    "storage",
+    "local-database",
+    "file-database",
+    "simple-db"
+  ],
+  "author": "devraikou",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devraikou/datara.git"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
