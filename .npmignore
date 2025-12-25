@@ -1,0 +1,25 @@
+# Test dosyaları
+test/
+
+# Örnek dosyalar
+examples/
+
+# Git dosyaları
+.git
+.gitignore
+
+# IDE ve editor dosyaları
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Geliştirme dosyaları
+.DS_Store
+node_modules/
+
+# Log dosyaları
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

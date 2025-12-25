@@ -15,17 +15,30 @@
     "storage",
     "local-database",
     "file-database",
-    "simple-db"
+    "simple-db",
+    "json-db",
+    "node-database",
+    "lightweight-db"
   ],
   "author": "devraikou",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/devraikou/datara.git"
+    "url": "git+https://github.com/devraikou/datara.git"
   },
+  "bugs": {
+    "url": "https://github.com/devraikou/datara/issues"
+  },
+  "homepage": "https://github.com/devraikou/datara#readme",
   "engines": {
     "node": ">=14.0.0"
   },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "LICENSE",
+    "README.md"
+  ],
   "dependencies": {},
   "devDependencies": {}
 }
