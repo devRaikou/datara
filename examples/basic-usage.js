@@ -1,84 +1,197 @@
-const Datara = require('../index');
-const path = require('path');
+/**
+ * Datara v2.0 - Basic Usage Examples
+ * This file demonstrates the core features of Datara
+ */
 
-console.log('📚 Datara Basic Usage Examples\n');
+const Datara = require('../index.js');
 
-// Create a new database instance
-const db = new Datara(path.join(__dirname, 'data', 'mydb.json'));
+// Initialize database
+const db = new Datara('./examples/data/basic-example.json', {
+  pretty: true,
+  autoSave: true
+});
 
-console.log('1️⃣  Simple Key-Value Storage:');
-db.set('appName', 'Datara Demo');
-db.set('version', '1.0.0');
-db.set('isActive', true);
-console.log('   App Name:', db.get('appName'));
-console.log('   Version:', db.get('version'));
-console.log('   Is Active:', db.get('isActive'));
+console.log('=== Datara v2.0 Basic Usage Examples ===\n');
 
-console.log('\n2️⃣  Nested Objects (Dot Notation):');
-db.set('user.name', 'devraikou');
-db.set('user.email', 'dev@example.com');
-db.set('user.settings.theme', 'dark');
-db.set('user.settings.notifications', true);
-console.log('   User:', JSON.stringify(db.get('user'), null, 2));
+// ============================================
+// 1. Basic CRUD Operations
+// ============================================
+console.log('1. Basic CRUD Operations');
+console.log('-'.repeat(40));
 
-console.log('\n3️⃣  Working with Arrays:');
-db.set('todos', []);
-db.push('todos', { id: 1, text: 'Learn Datara', completed: false });
-db.push('todos', { id: 2, text: 'Build an app', completed: false });
-db.push('todos', { id: 3, text: 'Deploy to production', completed: false });
-console.log('   Todos:', JSON.stringify(db.get('todos'), null, 2));
+// Set values
+db.set('user.name', 'John Doe');
+db.set('user.email', 'john@example.com');
+db.set('user.age', 28);
+console.log('Set user data:', db.get('user'));
 
-console.log('\n4️⃣  Array Operations:');
-// Filter completed todos
-const completed = db.filter('todos', todo => todo.completed === false);
-console.log('   Incomplete todos:', completed.length);
+// Get values with default
+const nickname = db.get('user.nickname', 'No nickname');
+console.log('Get with default:', nickname);
 
-// Find specific todo
-const foundTodo = db.find('todos', todo => todo.id === 2);
-console.log('   Found todo:', foundTodo);
+// Check existence
+console.log('Has user.name:', db.has('user.name'));
+console.log('Has user.phone:', db.has('user.phone'));
 
-// Map todo texts
-const todoTexts = db.map('todos', todo => todo.text);
-console.log('   Todo texts:', todoTexts);
+// Update with callback
+db.update('user.age', (age) => age + 1);
+console.log('Updated age:', db.get('user.age'));
 
-console.log('\n5️⃣  Increment/Decrement:');
-db.set('pageViews', 0);
-db.increment('pageViews');
-db.increment('pageViews', 5);
-console.log('   Page views:', db.get('pageViews'));
-db.decrement('pageViews', 2);
-console.log('   After decrement:', db.get('pageViews'));
+// Type checking
+console.log('Type of user.age:', db.type('user.age'));
+console.log('Type of user.name:', db.type('user.name'));
 
-console.log('\n6️⃣  Check Existence:');
-console.log('   Has "user"?', db.has('user'));
-console.log('   Has "nonexistent"?', db.has('nonexistent'));
+// Rename key
+db.set('temp', 'temporary value');
+db.rename('temp', 'renamed');
+console.log('Renamed key exists:', db.has('renamed'));
 
-console.log('\n7️⃣  Get All Keys:');
-const allKeys = db.keys();
-console.log('   All keys:', allKeys.slice(0, 10)); // Show first 10
+// Clone data
+db.clone('user', 'userBackup');
+console.log('Cloned user:', db.get('userBackup'));
 
-console.log('\n8️⃣  Database Info:');
-console.log('   Database size:', db.size(), 'top-level keys');
-console.log('   Database path:', db.dbPath);
+console.log();
 
-console.log('\n9️⃣  Export/Import:');
+// ============================================
+// 2. Array Operations
+// ============================================
+console.log('2. Array Operations');
+console.log('-'.repeat(40));
+
+// Initialize array
+db.set('fruits', ['apple', 'banana']);
+
+// Push & Pop
+db.push('fruits', 'orange');
+db.push('fruits', 'grape');
+console.log('After push:', db.get('fruits'));
+
+const popped = db.pop('fruits');
+console.log('Popped:', popped);
+console.log('After pop:', db.get('fruits'));
+
+// Shift & Unshift
+db.unshift('fruits', 'mango', 'kiwi');
+console.log('After unshift:', db.get('fruits'));
+
+const shifted = db.shift('fruits');
+console.log('Shifted:', shifted);
+
+// Filter (returns filtered, doesn't modify)
+const filtered = db.filter('fruits', item => item.length > 4);
+console.log('Filtered (length > 4):', filtered);
+
+// Find
+const found = db.find('fruits', item => item.startsWith('b'));
+console.log('Found (starts with b):', found);
+
+// Some & Every
+const hasBanana = db.includes('fruits', 'banana');
+console.log('Includes banana:', hasBanana);
+
+const allShort = db.every('fruits', item => item.length < 10);
+console.log('All items length < 10:', allShort);
+
+// Unique values
+db.push('fruits', 'apple'); // Add duplicate
+db.push('fruits', 'banana'); // Add duplicate
+console.log('Before unique:', db.get('fruits'));
+db.unique('fruits');
+console.log('After unique:', db.get('fruits'));
+
+// Sort
+db.sort('fruits');
+console.log('Sorted:', db.get('fruits'));
+
+console.log();
+
+// ============================================
+// 3. Math Operations
+// ============================================
+console.log('3. Math Operations');
+console.log('-'.repeat(40));
+
+db.set('score', 100);
+console.log('Initial score:', db.get('score'));
+
+db.increment('score', 10);
+console.log('After increment(10):', db.get('score'));
+
+db.decrement('score', 5);
+console.log('After decrement(5):', db.get('score'));
+
+db.multiply('score', 2);
+console.log('After multiply(2):', db.get('score'));
+
+db.divide('score', 3);
+console.log('After divide(3):', db.get('score'));
+
+db.power('score', 2);
+console.log('After power(2):', db.get('score'));
+
+// Custom math operation
+db.set('value', 16);
+db.math('value', (v) => Math.sqrt(v));
+console.log('After sqrt:', db.get('value'));
+
+console.log();
+
+// ============================================
+// 4. Object Merge
+// ============================================
+console.log('4. Object Merge');
+console.log('-'.repeat(40));
+
+db.set('config', {
+  theme: 'dark',
+  language: 'en'
+});
+console.log('Initial config:', db.get('config'));
+
+db.merge('config', {
+  language: 'tr',
+  notifications: true
+});
+console.log('After merge:', db.get('config'));
+
+console.log();
+
+// ============================================
+// 5. Utility Methods
+// ============================================
+console.log('5. Utility Methods');
+console.log('-'.repeat(40));
+
+console.log('All keys:', db.keys());
+console.log('Size:', db.size());
+
+// ForEach
+console.log('ForEach entries:');
+db.forEach((value, key) => {
+  console.log(`  ${key}: ${typeof value}`);
+});
+
+// Export data
 const exported = db.export();
-console.log('   Exported data sample:', Object.keys(exported));
+console.log('Exported data keys:', Object.keys(exported));
 
-// Create another database and import
-const db2 = new Datara(path.join(__dirname, 'data', 'backup.json'));
-db2.import(exported);
-console.log('   Data imported to backup database');
+console.log();
 
-console.log('\n🔟 Delete Operation:');
-db.set('tempData', 'This will be deleted');
-console.log('   Before delete:', db.has('tempData'));
-db.delete('tempData');
-console.log('   After delete:', db.has('tempData'));
+// ============================================
+// 6. Delete and Clear
+// ============================================
+console.log('6. Delete Operations');
+console.log('-'.repeat(40));
 
-console.log('\n✨ Usage Examples Completed!\n');
-console.log('💡 Tips:');
-console.log('   - Use dot notation for nested objects: db.set("a.b.c", value)');
-console.log('   - Arrays support push, filter, find, and map operations');
-console.log('   - Data is automatically saved by default (autoSave: true)');
-console.log('   - TypeScript definitions included for better IDE support');
+// Delete single key
+db.delete('renamed');
+console.log('Deleted renamed:', !db.has('renamed'));
+
+// Delete nested
+db.delete('userBackup');
+console.log('Deleted userBackup:', !db.has('userBackup'));
+
+console.log('\n=== Basic Usage Examples Complete ===');
+
+// Cleanup
+db.clear();

@@ -1,12 +1,22 @@
 {
   "name": "datara",
-  "version": "1.0.0",
-  "description": "Modern, user-friendly JSON database module for Node.js",
+  "version": "2.0.0",
+  "description": "Modern, feature-rich JSON database module for Node.js with encryption, compression, transactions, and more",
   "main": "index.js",
+  "module": "index.mjs",
   "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./index.mjs",
+      "require": "./index.js",
+      "types": "./index.d.ts"
+    }
+  },
   "scripts": {
     "test": "node test/test.js",
-    "example": "node examples/basic-usage.js"
+    "example": "node examples/basic-usage.js",
+    "example:advanced": "node examples/advanced-usage.js",
+    "example:collection": "node examples/collection-usage.js"
   },
   "keywords": [
     "database",
@@ -18,7 +28,17 @@
     "simple-db",
     "json-db",
     "node-database",
-    "lightweight-db"
+    "lightweight-db",
+    "encryption",
+    "compression",
+    "transactions",
+    "query-builder",
+    "collection",
+    "ttl",
+    "cache",
+    "events",
+    "schema-validation",
+    "backup"
   ],
   "author": "devraikou",
   "license": "MIT",
@@ -31,10 +51,11 @@
   },
   "homepage": "https://github.com/devraikou/datara#readme",
   "engines": {
-    "node": ">=14.0.0"
+    "node": ">=16.0.0"
   },
   "files": [
     "index.js",
+    "index.mjs",
     "index.d.ts",
     "LICENSE",
     "README.md"
